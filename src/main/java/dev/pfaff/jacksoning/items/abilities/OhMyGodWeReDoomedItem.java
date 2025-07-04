@@ -28,7 +28,12 @@ public final class OhMyGodWeReDoomedItem extends AbilityItem {
 	@Override
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack) {
 		world.playSoundFromEntity(null,user, SoundEvent.of(Identifier.of("custom.ohmygodweredoomed")), SoundCategory.MASTER, 1.0F, 1.0F);
-		user.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 10, 5 ));
+		user.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 100, 6 ));
+		user.addStatusEffect(new StatusEffectInstance(StatusEffects.MINING_FATIGUE, 400, 5 ));
+		user.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 100, 5 ));
+		user.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 100, 1 ));
+		//IDEALLY, THIS WOULD ALSO REMOVE THE USER'S DYES (MERCHANT PACKAGES) AND REPLACE THEM WITH MERCHANT LICENSES
+		//I DON'T KNOW HOW TO DO THAT THOUGH.
 		return super.useAbility(world, user, stack);
 	}
 }
