@@ -18,6 +18,11 @@ import static net.minecraft.component.DataComponentTypes.MAX_DAMAGE;
 public final class Items {
 	public static final Item CURRENCY = net.minecraft.item.Items.EMERALD;
 
+	public static final Item COMMAND_TEST = register("command_test", CommandTestAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+
 	public static final Item ANT = register("ant", AntAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)
 			.component(DAMAGE, 0)
@@ -42,10 +47,128 @@ public final class Items {
 			.component(DAMAGE, 0)
 			.component(REPAIR_TIME, 20 * 60 * 3));
 
-	public static final Item CBB = register("cbb", settings -> new CBTAbilityItem(true, settings), new Item.Settings()
+	public static final Item CBT_DISPOSABLE = register("cbt_disposable",
+			CBTDisposableAbilityItem::new, new Item.Settings());
+
+
+	public static final Item CBB = register("cbb", BCGAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)
 			.component(DAMAGE, 0)
 			.component(REPAIR_TIME, 20 * 60 * 3));
+
+
+	public static final Item CHAINMAILARMORKITDISPOSABLE = register("chainmail_armor_kit_disposable",
+			ChainmailArmorKitDisposableAbilityItem::new, new Item.Settings());
+	public static final Item IAFLSWMDISPOSABLE = register("i_always_feel_like_disposable",
+			IAFLSWMDisposableAbilityItem::new, new Item.Settings());
+	public static final Item WHEREISHEDISPOSABLE = register("where_is_he_disposable",
+			WhereIsHeDisposableAbilityItem::new, new Item.Settings());
+
+
+
+
+	public static final Item AQUA_AFFINITY_ENCHANT = register("aqua_affinity_enchant", EnchantAquaAffinityAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item DEPTH_STRIDER_ENCHANT = register("depth_strider_enchant", EnchantDepthStriderAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item FEATHER_FALLING_ENCHANT = register("feather_falling_enchant", EnchantFeatherFallingAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item FIRE_ASPECT_ENCHANT = register("fire_aspect_enchant", EnchantFireAspectAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item FLAME_ENCHANT = register("flame_enchant", EnchantFlameAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item FROST_WALKER_ENCHANT = register("frost_walker_enchant", EnchantFrostWalkerAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item MULTISHOT_ENCHANT = register("multishot_enchant", EnchantMultishotAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item PIERCING_ENCHANT = register("piercing_enchant", EnchantPiercingAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item SOUL_SPEED_ENCHANT = register("soul_speed_enchant", EnchantSoulSpeedAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item SWEEPING_EDGE_ENCHANT = register("sweeping_edge_enchant", EnchantSweepingEdgeAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+	public static final Item SWIFT_SNEAK_ENCHANT = register("swift_sneak_enchant", EnchantSwiftSneakAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 128)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 1));
+
+
+	public static final Item TEAM_AQUA_AFFINITY_ENCHANT = register("team_aqua_affinity_enchant", TeamEnchantAquaAffinityAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 24*60*60*20));
+	public static final Item TEAM_DEPTH_STRIDER_ENCHANT = register("team_depth_strider_enchant", TeamEnchantDepthStriderAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 24*60*60*20));
+	public static final Item TEAM_FROST_WALKER_ENCHANT = register("team_frost_walker_enchant", TeamEnchantFrostWalkerAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 24*60*60*20));
+	public static final Item TEAM_SOUL_SPEED_ENCHANT = register("team_soul_speed_enchant", TeamEnchantSoulSpeedAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 24*60*60*20));
+	public static final Item TEAM_SWIFT_SNEAK_ENCHANT = register("team_swift_sneak_enchant", TeamEnchantSwiftSneakAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 24*60*60*20));
+
+
+	public static final Item BEACON_CONDUIT_UN= register("beacon_conduit_un", SummonUNBeaconConduitDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_FIRE_RESIST_UN= register("beacon_fire_resist_un", SummonUNBeaconFireResistanceDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_RESIST_UN= register("beacon_resist_un", SummonUNBeaconResistanceDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_REGEN_UN= register("beacon_regen_un", SummonUNBeaconRegenDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_HASTE_UN= register("beacon_haste_un", SummonUNBeaconHasteDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_SLOW_UN= register("beacon_slow_un", SummonUNBeaconSlowDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_SPEED_UN= register("beacon_speed_un", SummonUNBeaconSpeedDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_STRENGTH_UN= register("beacon_strength_un", SummonUNBeaconStrengthDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_CONDUIT_MJ= register("beacon_conduit_mj", SummonMJBeaconConduitDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_FIRE_RESIST_MJ = register("beacon_fire_resist_mj", SummonMJBeaconFireResistanceDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_RESIST_MJ= register("beacon_resist_mj", SummonMJBeaconResistanceDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_REGEN_MJ= register("beacon_regen_mj", SummonMJBeaconRegenDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_HASTE_MJ= register("beacon_haste_mj", SummonMJBeaconHasteDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_SLOW_MJ= register("beacon_slow_mj", SummonMJBeaconSlowDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_SPEED_MJ= register("beacon_speed_mj", SummonMJBeaconSpeedDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_STRENGTH_MJ= register("beacon_strength_mj", SummonMJBeaconStrengthDisposableAbilityItem::new, new Item.Settings());
+	public static final Item BEACON_DRY= register("beacon_dry", SummonNeutralBeaconDryDisposableAbilityItem::new, new Item.Settings());
+
+
+
+
+	public static final Item TURRET_1_UN= register("turret_1_un", SummonUNTurret1DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_2_UN= register("turret_2_un", SummonUNTurret2DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_3_UN= register("turret_3_un", SummonUNTurret3DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_4_UN= register("turret_4_un", SummonUNTurret4DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_5_UN= register("turret_5_un", SummonUNTurret5DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_6_UN= register("turret_6_un", SummonUNTurret6DisposableItem::new, new Item.Settings());
+	public static final Item TURRET_5_MJ= register("turret_5_mj", SummonMJTurret5DisposableItem::new, new Item.Settings());
+
+
+	public static final Item SELECT_BUILDER= register("builder_select", SelectClassBuilderDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_MINER= register("miner_select", SelectClassMinerDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_WARLORD= register("warlord_select", SelectClassWarlordDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_ANT= register("ant_select", SelectOriginAntDisposableItem::new, new Item.Settings());
 
 	public static final Item FEELIN_FEELIN_GOOD = register("feelin_feelin_good", FeelinFeelinGoodAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)
@@ -99,6 +222,12 @@ public final class Items {
 			.component(MAX_DAMAGE, 1)
 			.component(DAMAGE, 0)
 			.component(REPAIR_TIME, 20 * 1));
+
+	public static final Item EAT_THIS = register("eat_this", EatThisAbilityItem::new, new Item.Settings()
+			.component(MAX_DAMAGE, 1)
+			.component(DAMAGE, 0)
+			.component(REPAIR_TIME, 120 * 20));
+
 
 	public static final Item RALLY = register("rally", RallyAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)

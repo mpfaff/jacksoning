@@ -5,6 +5,9 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -30,6 +33,14 @@ public final class FeelinFeelinGoodAbilityItem extends AbilityItem {
 		user.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 40, 5));
 		user.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 40, 5));
 		//IDEALLY, THIS WOULD ALSO CREATE PARTICLES AROUND THE USER, SPECIFICALLY "/particle minecraft:ominous_spawning ~ ~1 ~ 1 1 1 0.5 100 force" and "/particle minecraft:end_rod ~ ~1 ~ 1 1 1 0.2 100 force"
+		MinecraftServer server = user.getServer();
+		CommandManager manager = server.getCommandManager();
+		ServerCommandSource source = user.getCommandSource()
+				.withSilent()
+				.withWorld(world);
+
+		manager.executeWithPrefix(source, "/execute at @e[tag=PSY] run particle minecraft:end_rod ~ ~1 ~ 1 1 1 0.2 100 force");
+		manager.executeWithPrefix(source, "/execute at @e[tag=PSY] run particle minecraft:ominous_spawning ~ ~1 ~ 1 1 1 0.5 100 force");
 		return super.useAbility(world, user, stack, target);
 	}
 }
