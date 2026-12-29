@@ -56,6 +56,24 @@ public final class Items {
 			.component(DAMAGE, 0)
 			.component(REPAIR_TIME, 20 * 60 * 3));
 
+	public static final Item PILLARBUILDDISPOSABLE = register("pillar_build_kit_disposable",
+			BuildDeepslatePillarDisposableItem::new, new Item.Settings());
+	public static final Item BUBBLEBUILDDISPOSABLE = register("bubble_build_kit_disposable",
+			BuildBubbleDisposableItem::new, new Item.Settings());
+	public static final Item CUMLBUILDDISPOSABLE = register("cum_kingdom_build_kit_disposable",
+			BuildCumBigDisposableItem::new, new Item.Settings());
+	public static final Item CUMSBUILDDISPOSABLE = register("cums_build_kit_disposable",
+			BuildCumSmallDisposableItem::new, new Item.Settings());
+	public static final Item FLOORBUILDDISPOSABLE = register("floor_soul_soil_build_kit_disposable",
+			BuildSoulSoilFloorDisposableItem::new, new Item.Settings());
+	public static final Item DRAINBUILDDISPOSABLE = register("drain_build_kit_disposable",
+			BuildDrainDisposableItem::new, new Item.Settings());
+	public static final Item ELEVATORBUILDDISPOSABLE = register("elevator_build_kit_disposable",
+			BuildElevatorDisposableItem::new, new Item.Settings());
+	public static final Item MAGMAFLOORBUILDDISPOSABLE = register("magma_floor_build_kit_disposable",
+			BuildMagmaFloorDisposableItem::new, new Item.Settings());
+//	public static final Item BUILDDISPOSABLE = register("_build_kit_disposable",
+//			Build::new, new Item.Settings());
 
 	public static final Item CHAINMAILARMORKITDISPOSABLE = register("chainmail_armor_kit_disposable",
 			ChainmailArmorKitDisposableAbilityItem::new, new Item.Settings());
@@ -63,6 +81,11 @@ public final class Items {
 			IAFLSWMDisposableAbilityItem::new, new Item.Settings());
 	public static final Item WHEREISHEDISPOSABLE = register("where_is_he_disposable",
 			WhereIsHeDisposableAbilityItem::new, new Item.Settings());
+
+	public static final Item RAINWEATHERDISPOSABLE = register("rain_weather_disposable",
+			WeatherRainDisposabletem::new, new Item.Settings());
+	public static final Item CLEARWEATHERDISPOSABLE  = register("clear_weather_disposable",
+			WeatherClearDisposabletem::new, new Item.Settings());
 
 
 
@@ -153,7 +176,7 @@ public final class Items {
 	public static final Item BEACON_STRENGTH_MJ= register("beacon_strength_mj", SummonMJBeaconStrengthDisposableAbilityItem::new, new Item.Settings());
 	public static final Item BEACON_DRY= register("beacon_dry", SummonNeutralBeaconDryDisposableAbilityItem::new, new Item.Settings());
 
-
+	public static final Item MINER_MJ= register("miner_mj", SummonMJMinerDisposableItem::new, new Item.Settings());
 
 
 	public static final Item TURRET_1_UN= register("turret_1_un", SummonUNTurret1DisposableItem::new, new Item.Settings());
@@ -164,11 +187,25 @@ public final class Items {
 	public static final Item TURRET_6_UN= register("turret_6_un", SummonUNTurret6DisposableItem::new, new Item.Settings());
 	public static final Item TURRET_5_MJ= register("turret_5_mj", SummonMJTurret5DisposableItem::new, new Item.Settings());
 
+//	public static final Item MELEE_SQUAD_FLARE= register("melee_squad_flare", SummonCityGuardDisposableItem::new, new Item.Settings());
+	public static final Item MELEE_SQUAD_FLARE= register("melee_squad_flare", SummonCityGuardMeleeDisposableItem::new, new Item.Settings());
+	public static final Item INFANTRY_SQUAD_FLARE= register("infantry_squad_flare", SummonCityGuardInfantryDisposableItem::new, new Item.Settings());
+	public static final Item RAM_SQUAD_FLARE= register("ram_squad_flare", SummonCityGuardRamDisposableItem::new, new Item.Settings());
+	public static final Item MORTAR_SQUAD_FLARE= register("mortar_squad_flare", SummonCityGuardMortarDisposableItem::new, new Item.Settings());
+
 
 	public static final Item SELECT_BUILDER= register("builder_select", SelectClassBuilderDisposableItem::new, new Item.Settings());
 	public static final Item SELECT_MINER= register("miner_select", SelectClassMinerDisposableItem::new, new Item.Settings());
 	public static final Item SELECT_WARLORD= register("warlord_select", SelectClassWarlordDisposableItem::new, new Item.Settings());
+
+	public static final Item SELECT_NONE= register("none_select", SelectOriginNoneDisposableItem::new, new Item.Settings());
 	public static final Item SELECT_ANT= register("ant_select", SelectOriginAntDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_ELYTRIAN= register("elytrian_select", SelectOriginElytrianDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_GHOST= register("ghost_select", SelectOriginGhostDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_MERCHANT= register("merchant_select", SelectOriginMerchantDisposableItem::new, new Item.Settings());
+	public static final Item SELECT_RTK= register("rtk_select", SelectOriginRTKDisposableItem::new, new Item.Settings());
+
+
 
 	public static final Item FEELIN_FEELIN_GOOD = register("feelin_feelin_good", FeelinFeelinGoodAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)

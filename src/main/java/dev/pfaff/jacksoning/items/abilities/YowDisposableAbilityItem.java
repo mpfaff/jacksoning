@@ -46,7 +46,7 @@ public final class YowDisposableAbilityItem extends AbilityItem {
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));
 
-			manager.executeWithPrefix(source, "/function jacksoning_datapack:jacksoning_ability_yow");
+			manager.executeWithPrefix(source, "/function jacksoning_datapack:ability_yow");
 			manager.executeWithPrefix(source, "/clear @s jacksoning:yow_disposable");
 		}
 		return super.useAbility(world, user, stack, target);

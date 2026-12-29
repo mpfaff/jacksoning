@@ -46,7 +46,7 @@ public final class BCGDisposableAbilityItem extends AbilityItem {
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));
 
-			manager.executeWithPrefix(source, "/function jacksoning_datapack:jacksoning_ability_ballcrushinggrip");
+			manager.executeWithPrefix(source, "/function jacksoning_datapack:ability_ballcrushinggrip");
 			manager.executeWithPrefix(source, "/clear @s jacksoning:bcg_disposable");
 		}
 		return super.useAbility(world, user, stack, target);

@@ -46,7 +46,7 @@ public final class CBTDisposableAbilityItem extends ADisposableItem {
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));
 
-			manager.executeWithPrefix(source, "/function jacksoning_datapack:jacksoning_ability_cbt");
+			manager.executeWithPrefix(source, "/function jacksoning_datapack:ability_cbt");
 			manager.executeWithPrefix(source, "/clear @s cbt_disposable 1");
 		}
 		return super.useAbility(world, user, stack, target);

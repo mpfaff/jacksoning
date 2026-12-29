@@ -36,7 +36,7 @@ public final class SelectOriginElytrianDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "/tag @s remove Ant");
 			manager.executeWithPrefix(source, "/tag @s remove RooftopKorean");
 			manager.executeWithPrefix(source, "/tag @s remove Merchant");
-			manager.executeWithPrefix(source, "/msg @s selected Elytrian!");
+			manager.executeWithPrefix(source, "/msg @s selected origin: Elytrian!");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

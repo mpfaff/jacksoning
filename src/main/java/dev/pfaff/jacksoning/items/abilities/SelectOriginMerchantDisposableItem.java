@@ -36,7 +36,7 @@ public final class SelectOriginMerchantDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "/tag @s remove Ant");
 			manager.executeWithPrefix(source, "/tag @s remove RooftopKorean");
 			manager.executeWithPrefix(source, "/tag @s add Merchant");
-			manager.executeWithPrefix(source, "/msg @s selected Merchant!");
+			manager.executeWithPrefix(source, "/msg @s selected origin: Merchant!");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

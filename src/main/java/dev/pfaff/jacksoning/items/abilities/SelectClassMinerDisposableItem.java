@@ -38,7 +38,7 @@ public final class SelectClassMinerDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "/tag @s remove Warlord");
 			manager.executeWithPrefix(source, "/tag @s remove Builder");
 			manager.executeWithPrefix(source, "/tag @s add Miner");
-			manager.executeWithPrefix(source, "/msg @s selected Miner!");
+			manager.executeWithPrefix(source, "/msg @s selected class: Miner!");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

@@ -36,7 +36,7 @@ public final class SelectOriginRTKDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "/tag @s remove Ant");
 			manager.executeWithPrefix(source, "/tag @s add RooftopKorean");
 			manager.executeWithPrefix(source, "/tag @s remove Merchant");
-			manager.executeWithPrefix(source, "/msg @s selected Rooftop Korean!");
+			manager.executeWithPrefix(source, "/msg @s selected origin: Rooftop Korean!");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

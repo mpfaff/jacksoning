@@ -36,7 +36,7 @@ public final class SelectOriginGhostDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "/tag @s remove Ant");
 			manager.executeWithPrefix(source, "/tag @s remove RooftopKorean");
 			manager.executeWithPrefix(source, "/tag @s remove Merchant");
-			manager.executeWithPrefix(source, "/msg @s selected Ghost!");
+			manager.executeWithPrefix(source, "/msg @s selected origin: Ghost!");
 		}
 		return super.useAbility(world, user, stack, target);
 	}
