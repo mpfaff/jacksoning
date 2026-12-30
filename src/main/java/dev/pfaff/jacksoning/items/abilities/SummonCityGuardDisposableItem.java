@@ -41,7 +41,7 @@ public final class SummonCityGuardDisposableItem extends ADisposableItem {
 			BlockPos blockPos = blockHit.getBlockPos().offset(blockHit.getSide());
 
 			CommandManager manager = server.getCommandManager();
-			ServerCommandSource source = user.getCommandSource()
+			ServerCommandSource source = server.getCommandSource()
 					.withSilent()
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));

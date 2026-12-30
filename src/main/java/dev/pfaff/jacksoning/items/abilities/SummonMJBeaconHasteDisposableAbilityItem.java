@@ -41,7 +41,7 @@ public final class SummonMJBeaconHasteDisposableAbilityItem extends ADisposableI
 			BlockPos blockPos = blockHit.getBlockPos().offset(blockHit.getSide());
 
 			CommandManager manager = server.getCommandManager();
-			ServerCommandSource source = user.getCommandSource()
+			ServerCommandSource source = user.getCommandSource().withLevel(4)
 					.withSilent()
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));

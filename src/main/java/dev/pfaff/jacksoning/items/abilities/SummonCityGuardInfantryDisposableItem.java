@@ -41,14 +41,15 @@ public final class SummonCityGuardInfantryDisposableItem extends ADisposableItem
 			BlockPos blockPos = blockHit.getBlockPos().offset(blockHit.getSide());
 
 			CommandManager manager = server.getCommandManager();
-			ServerCommandSource source = user.getCommandSource()
+			ServerCommandSource source = user.getCommandSource().withLevel(4)
+					.withLevel(4)
 					.withSilent()
 					.withWorld(world)
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/summon minecraft:armor_stand ~ ~ ~ {Invisible:1b,Small:1b,Invulnerable:1b, Tags:[\"CityGuardSquad\",\"CityGuardSquadX\",\"New\"]}");
 			manager.executeWithPrefix(source, "/function jacksoning_datapack:city_guard_item_clear");
-			manager.executeWithPrefix(source, "/clear @s jacksoning:infantry_squad_flare");
+			manager.executeWithPrefix(source, "/clear " + user.getName() + " jacksoning:infantry_squad_flare");
 			manager.executeWithPrefix(source, "/msg @a[team=UN] Infantry Squad inbound!");
 		}
 		return super.useAbility(world, user, stack, target);
