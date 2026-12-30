@@ -29,7 +29,7 @@ public final class SummonMJBeaconConduitDisposableAbilityItem extends ADisposabl
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack, InteractionTarget target) {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
-			double maxDistance = 50.0; // how far the ability reaches, in blocks
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
 			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
 
 			// Not looking at a block within range
@@ -47,7 +47,7 @@ public final class SummonMJBeaconConduitDisposableAbilityItem extends ADisposabl
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/summon minecraft:minecart ~ ~ ~ {Passengers:[{id:drowned,CustomName:'\"MJ Beacon Conduit\"',Health:1f,NoAI: 1b,Silent:1b,PersistenceRequired:1b,ArmorItems:[{id:\"minecraft:iron_boots\",Count:1b},{id:\"minecraft:iron_leggings\",Count:1b},{id:\"minecraft:iron_chestplate\",Count:1b},{id:\"minecraft:turtle_helmet\",tag:{Unbreakable:true},Count:1b}],Tags:[\"MJBeaconConduit\",\"New\",\"MJ\",\"SlowMe\",\"UnhealedTurret\"]}]}");
-			manager.executeWithPrefix(source, "/clear @s mj_beacon_conduit 1");
+			manager.executeWithPrefix(source, "/clear @s jacksoning:beacon_conduit_mj 1");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

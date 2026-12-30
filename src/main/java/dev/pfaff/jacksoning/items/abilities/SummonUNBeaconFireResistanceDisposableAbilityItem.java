@@ -29,7 +29,7 @@ public final class SummonUNBeaconFireResistanceDisposableAbilityItem extends ADi
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack, InteractionTarget target) {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
-			double maxDistance = 50.0; // how far the ability reaches, in blocks
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
 			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
 
 			// Not looking at a block within range
@@ -47,7 +47,7 @@ public final class SummonUNBeaconFireResistanceDisposableAbilityItem extends ADi
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/minecraft:minecart ~ ~ ~ {Passengers:[{id:zombified_piglin,CustomName:'\"MJ Beacon Fire Resistance\"',Health:1f,NoAI: 1b,Silent:1b,PersistenceRequired:1b,HandItems:[{id:\"minecraft:golden_pickaxe\",count:1},{id:\"minecraft:bundle\",count:1}],ArmorItems:[{},{},{},{id:\"minecraft:golden_helmet\",count:1,components:{\"minecraft:unbreakable\":{}}}],Tags:[\"UNBeaconFireResistance\",\"New\",\"UN\",\"SlowMe\",\"UnhealedTurret\"]}],attributes:[{id:\"minecraft:max_health\",base:1}]}");
-			manager.executeWithPrefix(source, "/clear @s un_beacon_fire_resistance 1");
+			manager.executeWithPrefix(source, "/clear @s jacksoning:beacon_fire_resistance_un 1");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

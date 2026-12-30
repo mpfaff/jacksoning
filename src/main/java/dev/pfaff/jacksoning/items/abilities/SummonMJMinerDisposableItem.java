@@ -29,7 +29,7 @@ public final class SummonMJMinerDisposableItem extends ADisposableItem {
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack, InteractionTarget target) {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
-			double maxDistance = 50.0; // how far the ability reaches, in blocks
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
 			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
 
 			// Not looking at a block within range
@@ -47,7 +47,7 @@ public final class SummonMJMinerDisposableItem extends ADisposableItem {
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/summon zombie ~ ~ ~ {CustomNameVisible:1b,Team:\"MJ\",Tags:[\"SlowMe\",\"EmeraldMiner\"],CustomName:'\"Underwaged Miners\"',HandItems:[{id:\"minecraft:iron_pickaxe\",count:1},{id:\"minecraft:iron_shovel\",count:1}],ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1,components:{\"minecraft:enchantments\":{levels:{\"minecraft:blast_protection\":4,\"minecraft:unbreaking\":3}}}}]}");
-			manager.executeWithPrefix(source, "/clear @s mj_miner 1");
+			manager.executeWithPrefix(source, "/clear @s miner_mj 1");
 			manager.executeWithPrefix(source, "/say MJ Miner Deployed! UN leaders should hunt it down!");
 		}
 		return super.useAbility(world, user, stack, target);

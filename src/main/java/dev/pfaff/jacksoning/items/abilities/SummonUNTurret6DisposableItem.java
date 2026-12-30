@@ -29,7 +29,7 @@ public final class SummonUNTurret6DisposableItem extends ADisposableItem {
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack, InteractionTarget target) {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
-			double maxDistance = 50.0; // how far the ability reaches, in blocks
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
 			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
 
 			// Not looking at a block within range
@@ -47,7 +47,7 @@ public final class SummonUNTurret6DisposableItem extends ADisposableItem {
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/summon minecraft:minecart ~ ~ ~ {Passengers:[{id:skeleton,CustomName:'\"UN Real Turret Level 1\"',CanPickUpLoot: 1b,Health:1f,ArmorItems:[{id:\"minecraft:leather_boots\",Count:1b},{id:\"minecraft:leather_leggings\",Count:1b},{id:\"minecraft:leather_chestplate\",Count:1b},{id:\"minecraft:netherite_helmet\",tag:{Unbreakable:true},Count:1b}],HandItems:[{id:\"minecraft:bow\",count:1,components:{\"minecraft:enchantments\":{levels:{\"minecraft:power\":10,\"minecraft:vanishing_curse\":1}},\"minecraft:unbreakable\":{}}},{}],HandDropChances:[0.000F,0.000F],Tags:[\"UN\",\"UnhealedTurret\",\"New\"]}]}");
-			manager.executeWithPrefix(source, "/clear @s un_turret_6 1");
+			manager.executeWithPrefix(source, "/clear @s jacksoning:turret_6_un 1");
 			manager.executeWithPrefix(source, "/give @p[team=UN, tag=Builder, distance=..10] minecraft:emerald 2");
 		}
 		return super.useAbility(world, user, stack, target);

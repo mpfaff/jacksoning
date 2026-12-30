@@ -9,6 +9,10 @@ import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import xyz.nucleoid.packettweaker.PacketContext;
 
 public final class BuildCumSmallDisposableItem extends ADisposableItem {
@@ -26,10 +30,22 @@ public final class BuildCumSmallDisposableItem extends ADisposableItem {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
 
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
+			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
+
+			// Not looking at a block within range
+			if (hit.getType() != HitResult.Type.BLOCK) {
+				return ActionResult.FAIL;
+			}
+
+			BlockHitResult blockHit = (BlockHitResult) hit;
+			BlockPos blockPos = blockHit.getBlockPos().offset(blockHit.getSide());
+
 			CommandManager manager = server.getCommandManager();
 			ServerCommandSource source = user.getCommandSource()
 					.withSilent()
-					.withWorld(world);
+					.withWorld(world)
+					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/fill ~ ~ ~ ~ ~ ~ minecraft:powder_snow keep");
 			manager.executeWithPrefix(source, "/fill ~ ~ ~ ~ ~ ~ minecraft:powder_snow replace minecraft:bubble_column");

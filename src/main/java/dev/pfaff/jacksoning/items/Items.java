@@ -205,8 +205,6 @@ public final class Items {
 	public static final Item SELECT_MERCHANT= register("merchant_select", SelectOriginMerchantDisposableItem::new, new Item.Settings());
 	public static final Item SELECT_RTK= register("rtk_select", SelectOriginRTKDisposableItem::new, new Item.Settings());
 
-
-
 	public static final Item FEELIN_FEELIN_GOOD = register("feelin_feelin_good", FeelinFeelinGoodAbilityItem::new, new Item.Settings()
 			.component(MAX_DAMAGE, 1)
 			.component(DAMAGE, 0)

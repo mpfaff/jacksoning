@@ -29,7 +29,7 @@ public final class SummonUNBeaconRegenDisposableAbilityItem extends ADisposableI
 	public ActionResult useAbility(ServerWorld world, ServerPlayerEntity user, ItemStack stack, InteractionTarget target) {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
-			double maxDistance = 50.0; // how far the ability reaches, in blocks
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
 			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
 
 			// Not looking at a block within range
@@ -47,7 +47,7 @@ public final class SummonUNBeaconRegenDisposableAbilityItem extends ADisposableI
 					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/summon minecraft:minecart ~ ~ ~ {Passengers:[{id:axolotl,CustomName:'\"UN Beacon Regen\"',NoAI: 1b,Health:1f,Silent:1b,PersistenceRequired:1b,Variant:4,Tags:[\"UNBeaconRegen\",\"New\",\"UN\",\"SlowMe\",\"UnhealedTurret\"]}]}");
-			manager.executeWithPrefix(source, "/clear @s un_beacon_regen 1");
+			manager.executeWithPrefix(source, "/clear @s jacksoning:beacon_regen_un 1");
 		}
 		return super.useAbility(world, user, stack, target);
 	}

@@ -9,6 +9,10 @@ import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import xyz.nucleoid.packettweaker.PacketContext;
 
 public final class BuildElevatorDisposableItem extends ADisposableItem {
@@ -26,10 +30,22 @@ public final class BuildElevatorDisposableItem extends ADisposableItem {
 		MinecraftServer server = user.getServer();
 		if (server != null) {
 
+			double maxDistance = 8.0; // how far the ability reaches, in blocks
+			HitResult hit = user.raycast(maxDistance, 1.0F, false); // false = ignore fluids
+
+			// Not looking at a block within range
+			if (hit.getType() != HitResult.Type.BLOCK) {
+				return ActionResult.FAIL;
+			}
+
+			BlockHitResult blockHit = (BlockHitResult) hit;
+			BlockPos blockPos = blockHit.getBlockPos().offset(blockHit.getSide());
+
 			CommandManager manager = server.getCommandManager();
 			ServerCommandSource source = user.getCommandSource()
 					.withSilent()
-					.withWorld(world);
+					.withWorld(world)
+					.withPosition(Vec3d.ofCenter(blockPos));
 
 			manager.executeWithPrefix(source, "/fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:soul_sand replace minecraft:water");
 			manager.executeWithPrefix(source, "fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:soul_sand replace minecraft:bubble_column");
@@ -45,7 +61,7 @@ public final class BuildElevatorDisposableItem extends ADisposableItem {
 			manager.executeWithPrefix(source, "fill ~-1 ~1 ~-1 ~1 ~16 ~1 minecraft:water replace minecraft:powder_snow");
 			manager.executeWithPrefix(source, "fill ~-1 ~1 ~-1 ~1 ~16 ~1 minecraft:water keep");
 			manager.executeWithPrefix(source, "/playsound minecraft:block.bubble_column.upwards_inside block @a");
-			manager.executeWithPrefix(source, "/clear @s jacksoning:elevator_build 1");
+			manager.executeWithPrefix(source, "/clear @s jacksoning:elevator_build_kit_disposable 1");
 		}
 		return super.useAbility(world, user, stack, target);
 	}
