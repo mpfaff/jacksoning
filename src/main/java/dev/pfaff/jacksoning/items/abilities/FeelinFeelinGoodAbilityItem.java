@@ -35,7 +35,7 @@ public final class FeelinFeelinGoodAbilityItem extends AbilityItem {
 		//IDEALLY, THIS WOULD ALSO CREATE PARTICLES AROUND THE USER, SPECIFICALLY "/particle minecraft:ominous_spawning ~ ~1 ~ 1 1 1 0.5 100 force" and "/particle minecraft:end_rod ~ ~1 ~ 1 1 1 0.2 100 force"
 		MinecraftServer server = user.getServer();
 		CommandManager manager = server.getCommandManager();
-		ServerCommandSource source = user.getCommandSource()
+		ServerCommandSource source = user.getCommandSource().withLevel(4)
 				.withSilent()
 				.withWorld(world);
 

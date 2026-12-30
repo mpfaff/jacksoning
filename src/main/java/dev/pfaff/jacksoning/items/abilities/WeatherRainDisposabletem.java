@@ -27,7 +27,7 @@ public final class WeatherRainDisposabletem extends ADisposableItem {
 		if (server != null) {
 
 			CommandManager manager = server.getCommandManager();
-			ServerCommandSource source = user.getCommandSource()
+			ServerCommandSource source = user.getCommandSource().withLevel(4)
 					.withSilent()
 					.withWorld(world);
 

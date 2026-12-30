@@ -27,7 +27,7 @@ public final class EnchantDepthStriderAbilityItem extends AbilityItem {
 		if (server != null) {
 
 			CommandManager manager = server.getCommandManager();
-			ServerCommandSource source = user.getCommandSource()
+			ServerCommandSource source = user.getCommandSource().withLevel(4)
 					.withSilent()
 					.withWorld(world);
 			manager.executeWithPrefix(source, "item modify entity @a weapon.offhand {function:\"minecraft:set_enchantments\",enchantments:{\"minecraft:frost_walker\":-255},add:true}");
