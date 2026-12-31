@@ -13,9 +13,6 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.world.World;
 
-import static net.minecraft.component.DataComponentTypes.DAMAGE;
-import static net.minecraft.component.DataComponentTypes.MAX_DAMAGE;
-
 // FIXME: need to prevent these from being dropped
 public abstract class ADisposableItem extends Item implements PolymerItem {
 	/**
@@ -52,6 +49,7 @@ public abstract class ADisposableItem extends Item implements PolymerItem {
 //			}
 //		}
 //		stack.setDamage(damage);
+//		stack.decrement(1);
 		return ActionResult.SUCCESS;
 	}
 
